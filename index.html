@@ -105,45 +105,6 @@
           </div>
         </fieldset>
 
-<<<<<<< HEAD
-            <label class="field">
-              <span>Você sente que:</span>
-              <div class="checks">
-                <label><input type="checkbox" name="sente_que[]" value="Não sabe por onde começar" /> não sabe por onde começar</label>
-                <label><input type="checkbox" name="sente_que[]" value="Entende, mas não fala" /> entende, mas não fala</label>
-                <label><input type="checkbox" name="sente_que[]" value="Esquece rápido" /> esquece rápido</label>
-                <label><input type="checkbox" name="sente_que[]" value="Não entende quando escuta" /> não entende quando escuta</label>
-                <label><input type="checkbox" name="sente_que[]" value="Tem vergonha de falar" /> tem vergonha de falar</label>
-              </div>
-            </label>
-
-            <fieldset class="field frequency-field">
-              <legend>Quantas vezes por semana você gostaria de ter aulas?</legend>
-              <div class="checks frequency-options">
-                <label>
-                  <input type="radio" name="frequencia_aulas" value="1x por semana" required />
-                  <span class="frequency-copy">
-                    <strong>1 vez</strong>
-                    <small>por semana</small>
-                  </span>
-                </label>
-                <label>
-                  <input type="radio" name="frequencia_aulas" value="2x por semana" />
-                  <span class="frequency-copy">
-                    <strong>2 vezes</strong>
-                    <small>por semana</small>
-                  </span>
-                </label>
-                <label>
-                  <input type="radio" name="frequencia_aulas" value="Mais de 3x por semana (foco total)" />
-                  <span class="frequency-copy">
-                    <strong>Mais de 3 vezes</strong>
-                    <small>por semana — foco total</small>
-                  </span>
-                </label>
-              </div>
-            </fieldset>
-=======
         <!-- PASSO 3: dificuldades e disponibilidade -->
         <fieldset class="step" data-step="2">
           <legend data-i18n="s3.title">O que mais te atrapalha hoje?</legend>
@@ -155,7 +116,22 @@
             <label class="chip"><input type="checkbox" name="dificuldades[]" value="Tenho vergonha de falar" /><span data-i18n="pain.4">Tenho vergonha de falar</span></label>
             <label class="chip"><input type="checkbox" name="dificuldades[]" value="Não sei por onde começar" /><span data-i18n="pain.5">Não sei por onde começar</span></label>
             <label class="chip"><input type="checkbox" name="dificuldades[]" value="Falta de constância" /><span data-i18n="pain.6">Falta de constância</span></label>
->>>>>>> d2daa3cac34bb0c5116546128c2d1f0d2f318293
+          </div>
+
+          <p class="sub-legend" data-i18n="s3.frequency">Quantas vezes por semana você gostaria de ter aulas?</p>
+          <div class="options frequency" data-required data-error-key="err.frequency">
+            <label class="opt">
+              <input type="radio" name="frequencia_aulas" value="1 vez por semana" />
+              <span class="opt-body"><strong data-i18n="freq.1">1 vez</strong><small data-i18n="freq.1d">por semana</small></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="frequencia_aulas" value="2 vezes por semana" />
+              <span class="opt-body"><strong data-i18n="freq.2">2 vezes</strong><small data-i18n="freq.2d">por semana</small></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="frequencia_aulas" value="Mais de 3 vezes por semana — foco total" />
+              <span class="opt-body"><strong data-i18n="freq.3">Mais de 3 vezes</strong><small data-i18n="freq.3d">por semana — foco total</small></span>
+            </label>
           </div>
 
           <p class="sub-legend" data-i18n="s3.when">Qual o melhor período para o diagnóstico?</p>
