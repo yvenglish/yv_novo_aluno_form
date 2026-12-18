@@ -265,10 +265,66 @@ body {
 
 .field:last-child { margin-bottom: 0; }
 
-.field span {
+.field > span,
+.field > legend {
   font-size: .9rem;
   font-weight: 700;
   color: rgba(247, 241, 232, .92);
+}
+
+.frequency-field {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+}
+
+.frequency-field legend {
+  padding: 0;
+  margin-bottom: 9px;
+}
+
+.frequency-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.frequency-options label {
+  min-height: 82px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid rgba(247, 241, 232, .095);
+  border-radius: 16px;
+  background: rgba(255,255,255,.03);
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.frequency-options label:hover {
+  border-color: rgba(154, 130, 255, .45);
+  background: rgba(255,255,255,.055);
+}
+
+.frequency-options label:has(input:checked) {
+  border-color: rgba(239, 155, 83, .72);
+  background: rgba(200, 111, 43, .12);
+}
+
+.frequency-options input[type="radio"] {
+  margin-top: 0;
+}
+
+.frequency-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.frequency-copy strong {
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.frequency-copy small {
+  color: var(--muted);
+  font-size: .78rem;
 }
 
 input,
@@ -480,7 +536,8 @@ select option {
   }
 
   .grid.two,
-  .pill-checks {
+  .pill-checks,
+  .frequency-options {
     grid-template-columns: 1fr;
   }
 
