@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -154,13 +154,24 @@
           <p class="hint">Vou te mandar uma mensagem no WhatsApp para combinar o horário.</p>
 
           <label class="field">
-            <span>Seu nome</span>
-            <input type="text" name="nome" id="nome" autocomplete="name" required />
+            <span>Nome</span>
+            <input type="text" name="nome" id="nome" autocomplete="given-name" maxlength="40" required />
           </label>
           <label class="field">
-            <span>WhatsApp com DDD</span>
-            <input type="tel" name="whatsapp" id="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999" required />
+            <span>Sobrenome</span>
+            <input type="text" name="sobrenome" id="sobrenome" autocomplete="family-name" maxlength="39" required />
           </label>
+          <div class="field">
+            <span><label for="whatsapp">Celular com WhatsApp</label></span>
+            <div class="phone-row">
+              <div class="country">
+                <span id="ddi" aria-hidden="true">🇧🇷 +55</span>
+                <select id="pais" aria-label="País e código internacional"></select>
+              </div>
+              <input type="tel" name="whatsapp" id="whatsapp" autocomplete="tel-national" inputmode="tel" aria-describedby="phone-help" required />
+            </div>
+            <small id="phone-help">Inclua o DDD ou código de área, se houver.</small>
+          </div>
 
           <p class="privacy">🔒 Seus dados são usados só para o contato do diagnóstico. Nada de spam.</p>
         </fieldset>
@@ -176,6 +187,7 @@
     </section>
   </main>
 
-  <script src="script.js?v=6"></script>
+  <script src="vendor/phone-1.13.19.js"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

@@ -52,8 +52,6 @@ const PT_ERRORS = {
   'err.goal': 'Marque pelo menos um objetivo.',
   'err.level': 'Escolha seu nível atual.',
   'err.period': 'Escolha pelo menos um período.',
-  'err.name': 'Digite seu nome.',
-  'err.wa': 'Digite um WhatsApp válido, com DDD.',
   'err.send': 'Não foi possível enviar agora. Tente de novo ou me chame no WhatsApp.',
 };
 const msg = (key) => PT_ERRORS[key];
@@ -98,7 +96,6 @@ function clearError() {
   form.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
 }
 
-const digits = (v) => v.replace(/\D/g, '');
 
 function validate() {
   clearError();
@@ -112,9 +109,22 @@ function validate() {
   }
 
   if (current === steps.length - 1) {
-    const nome = form.nome;
-    if (nome.value.trim().length < 2) { nome.classList.add('invalid'); showError(msg('err.name'), nome); nome.focus(); return false; }
-    if (digits(waInput.value).length < 10) { waInput.classList.add('invalid'); showError(msg('err.wa'), waInput); waInput.focus(); return false; }
+    for (const field of [form.nome, form.sobrenome]) {
+      field.value = field.value.normalize('NFC').trim().replace(/\s+/g, ' ');
+      if (!/^\p{L}[\p{L}\p{M}]*(?:[ '’-]\p{L}[\p{L}\p{M}]*)*$/u.test(field.value)
+          || field.value.match(/\p{L}/gu).length < 2) {
+        return invalidContact(field, 'Confira o ' + field.name + '. Use pelo menos duas letras e evite números e símbolos.');
+      }
+    }
+    const phone = readPhone();
+    if (!phone?.isValid() || phone.country !== country.value ||
+        !['MOBILE', 'FIXED_LINE_OR_MOBILE'].includes(phone.getType()) ||
+        (country.value === 'BR' && !/^\d{2}9\d{8}$/.test(phone.nationalNumber))) {
+      return invalidContact(waInput, country.value === 'BR'
+        ? 'Digite um DDD válido e um celular de 9 dígitos começando com 9.'
+        : 'Confira o país e o número do celular.');
+    }
+
   }
   return true;
 }
@@ -140,17 +150,49 @@ form.addEventListener('change', (e) => {
   if (e.target.matches('input[type=checkbox], input[type=radio]')) clearError();
 });
 
-// Máscara de WhatsApp brasileiro (números com + ficam livres)
-waInput.addEventListener('input', () => {
-  const v = waInput.value;
-  if (v.trim().startsWith('+')) return;
-  const d = digits(v).slice(0, 11);
-  let out = d;
-  if (d.length > 2) out = `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  if (d.length > 7) out = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
-  waInput.value = out;
-});
+const country = document.getElementById('pais');
+const regions = new Intl.DisplayNames(['pt-BR'], {type: 'region'});
+const flag = code => Array.from(code, c => String.fromCodePoint(127397 + c.charCodeAt(0))).join('');
+const prefix = code => flag(code) + ' +' + libphonenumber.getCountryCallingCode(code);
+const countries = libphonenumber.getCountries().sort((a,b) =>
+  regions.of(a).localeCompare(regions.of(b), 'pt-BR'));
+for (const code of ['BR', ...countries.filter(c => c !== 'BR')]) {
+  country.add(new Option(flag(code) + ' ' + regions.of(code) + ' +' +
+    libphonenumber.getCountryCallingCode(code), code));
+}
+function refreshCountry() {
+  document.getElementById('ddi').textContent = prefix(country.value);
+  waInput.placeholder = country.value === 'BR' ? '(21) 99999-9999' : 'Número local';
+}
+refreshCountry();
+country.addEventListener('change', () => { refreshCountry(); clearError(); });
 
+function readPhone() {
+  const raw = waInput.value.trim();
+  if (!/^\+?[\d\s().-]+$/.test(raw)) return;
+  return libphonenumber.parsePhoneNumberFromString(raw, {defaultCountry: country.value, extract: false});
+}
+waInput.addEventListener('input', () => {
+  clearError();
+  if (waInput.value.trim().startsWith('+')) {
+    const number = readPhone();
+    if (number?.country && number.isValid()) {
+      country.value = number.country;
+      refreshCountry();
+      waInput.value = number.formatNational();
+    }
+  }
+});
+waInput.addEventListener('blur', () => {
+  const number = readPhone();
+  if (number?.country === country.value && number.isValid()) waInput.value = number.formatNational();
+});
+function invalidContact(input, message) {
+  input.classList.add('invalid');
+  showError(message, input);
+  input.focus();
+  return false;
+}
 /* ---------- Envio ---------- */
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -159,6 +201,9 @@ form.addEventListener('submit', async (e) => {
   if (!validate()) return;
 
   const fd = new FormData(form);
+  fd.set('nome', form.nome.value + ' ' + form.sobrenome.value);
+  fd.delete('sobrenome');
+  fd.set('whatsapp', readPhone().number);
   const data = Object.fromEntries(fd);
   ['objetivo[]', 'dificuldades[]', 'periodo[]', 'dias[]'].forEach((name) => {
     const values = fd.getAll(name);
