@@ -32,7 +32,6 @@ function buildLead(fd) {
     nome: s(fd.get('nome'), 80),
     whatsapp,
     whatsappDigits: whatsapp.replace(/\D/g, '').slice(0, 16),
-    email: s(fd.get('email'), 120),
     idioma: s(fd.get('idioma'), 40),
     nivel: s(fd.get('nivel'), 40),
     objetivo: list('objetivo[]'),
@@ -40,7 +39,7 @@ function buildLead(fd) {
     periodo: list('periodo[]'),
     dias: list('dias[]'),
     plano: s(fd.get('plano_de_interesse'), 40),
-    idiomaDoSite: YV.lang === 'es' ? 'es' : 'pt',
+    idiomaDoSite: 'pt',
     status: 'novo',
     notes: '',
     createdAt: now,
@@ -55,10 +54,9 @@ const PT_ERRORS = {
   'err.period': 'Escolha pelo menos um período.',
   'err.name': 'Digite seu nome.',
   'err.wa': 'Digite um WhatsApp válido, com DDD.',
-  'err.email': 'Confira o e-mail (ou deixe em branco).',
   'err.send': 'Não foi possível enviar agora. Tente de novo ou me chame no WhatsApp.',
 };
-const msg = (key) => YV.t(key, PT_ERRORS[key]);
+const msg = (key) => PT_ERRORS[key];
 
 let current = 0;
 
@@ -117,8 +115,6 @@ function validate() {
     const nome = form.nome;
     if (nome.value.trim().length < 2) { nome.classList.add('invalid'); showError(msg('err.name'), nome); nome.focus(); return false; }
     if (digits(waInput.value).length < 10) { waInput.classList.add('invalid'); showError(msg('err.wa'), waInput); waInput.focus(); return false; }
-    const email = form.email;
-    if (email.value.trim() && !email.checkValidity()) { email.classList.add('invalid'); showError(msg('err.email'), email); email.focus(); return false; }
   }
   return true;
 }
@@ -169,13 +165,13 @@ form.addEventListener('submit', async (e) => {
     delete data[name];
     data[name.replace('[]', '')] = values.length ? values.join(', ') : '—';
   });
-  data.idioma_do_site = YV.lang;
+  data.idioma_do_site = 'pt';
   data.subject = `Novo diagnóstico: ${data.nome} · ${data.idioma}`;
   if (!data.plano_de_interesse) delete data.plano_de_interesse;
 
   const label = btnSubmit.textContent;
   btnSubmit.disabled = true;
-  btnSubmit.textContent = YV.t('btn.sending', 'Enviando…');
+  btnSubmit.textContent = 'Enviando…';
 
   try {
     // Envia ao mesmo tempo para o e-mail (Web3Forms) e para a aba Diagnósticos do Hub.
@@ -206,7 +202,7 @@ form.addEventListener('submit', async (e) => {
       }));
     } catch (err) { /* ignore */ }
 
-    location.href = `obrigada.html${YV.lang === 'es' ? '?lang=es' : ''}`;
+    location.href = 'obrigada.html';
   } catch (err) {
     showError(msg('err.send'));
     btnSubmit.disabled = false;
@@ -232,6 +228,3 @@ document.addEventListener('DOMContentLoaded', () => {
 
   render();
 });
-
-// Mensagens de erro acompanham a troca de idioma
-document.addEventListener('yv:lang', clearError);

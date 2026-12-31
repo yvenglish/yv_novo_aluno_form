@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <header class="topbar">
@@ -21,28 +21,24 @@
       <img src="assets/logo-circular.png" alt="YV English" />
       <span>YV English</span>
     </a>
-    <div class="lang-switch" role="group" aria-label="Idioma do site">
-      <button type="button" data-site-lang="pt" class="active">PT</button>
-      <button type="button" data-site-lang="es">ES</button>
-    </div>
   </header>
 
   <main class="layout">
     <!-- Painel lateral: o que é o diagnóstico -->
     <aside class="side">
-      <span class="label" data-i18n="side.label">Diagnóstico gratuito</span>
-      <h1 data-i18n="side.title">Descubra o caminho mais curto <em>até o seu objetivo.</em></h1>
-      <p class="side-sub" data-i18n="side.sub">Responda 4 perguntas rápidas e eu te chamo no WhatsApp para marcar um encontro online, gratuito e sem compromisso.</p>
+      <span class="label">Diagnóstico gratuito</span>
+      <h1>Descubra o caminho mais curto <em>até o seu objetivo.</em></h1>
+      <p class="side-sub">Responda 4 perguntas rápidas e eu te chamo no WhatsApp para marcar um encontro online, gratuito e sem compromisso.</p>
 
       <ul class="side-list">
-        <li data-i18n="side.1"><strong>Seu nível real</strong>, sem prova chata.</li>
-        <li data-i18n="side.2"><strong>O que está te travando</strong> e como destravar.</li>
-        <li data-i18n="side.3"><strong>O plano ideal</strong> para sua rotina e seu objetivo.</li>
+        <li><strong>Seu nível real</strong>, sem prova chata.</li>
+        <li><strong>O que está te travando</strong> e como destravar.</li>
+        <li><strong>O plano ideal</strong> para sua rotina e seu objetivo.</li>
       </ul>
 
       <figure class="side-quote">
         <blockquote>“É um dos métodos mais eficientes que já experimentei. Você dá ênfase aos meus pontos fracos, até os que eu mesmo não sabia que tinha.”</blockquote>
-        <figcaption>Junior Silva · <span data-i18n="side.student">aluno</span></figcaption>
+        <figcaption>Junior Silva · <span>aluno</span></figcaption>
       </figure>
     </aside>
 
@@ -57,134 +53,129 @@
 
         <div class="progress">
           <div class="progress-top">
-            <span><span data-i18n="progress.step">Passo</span> <strong id="step-num">1</strong> <span data-i18n="progress.of">de</span> 4</span>
-            <span class="progress-time" data-i18n="progress.time">Menos de 2 minutos</span>
+            <span><span>Passo</span> <strong id="step-num">1</strong> <span>de</span> 4</span>
+            <span class="progress-time">Menos de 2 minutos</span>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
         </div>
 
         <!-- PASSO 1: idioma -->
         <fieldset class="step active" data-step="0">
-          <legend data-i18n="s1.title">Qual idioma você quer aprender?</legend>
-          <p class="hint" data-i18n="s1.hint">Toque para escolher.</p>
+          <legend>Qual idioma você quer aprender?</legend>
+          <p class="hint">Toque para escolher.</p>
           <div class="options big" data-required data-error-key="err.lang">
             <label class="opt opt-en">
               <input type="radio" name="idioma" value="Inglês" />
-              <span class="opt-body"><em>English</em><small data-i18n="s1.en">Inglês</small></span>
+              <span class="opt-body"><em>English</em><small>Inglês</small></span>
             </label>
             <label class="opt opt-es">
               <input type="radio" name="idioma" value="Espanhol" />
-              <span class="opt-body"><em>Español</em><small data-i18n="s1.es">Espanhol</small></span>
+              <span class="opt-body"><em>Español</em><small>Espanhol</small></span>
             </label>
             <label class="opt opt-both">
               <input type="radio" name="idioma" value="Inglês e Espanhol" />
-              <span class="opt-body"><em data-i18n="s1.both">Os dois</em><small>English + Español</small></span>
+              <span class="opt-body"><em>Os dois</em><small>English + Español</small></span>
             </label>
           </div>
         </fieldset>
 
         <!-- PASSO 2: objetivo e nível -->
         <fieldset class="step" data-step="1">
-          <legend data-i18n="s2.title">Para que você quer o idioma?</legend>
-          <p class="hint" data-i18n="s2.hint">Pode marcar mais de uma opção.</p>
+          <legend>Para que você quer o idioma?</legend>
+          <p class="hint">Pode marcar mais de uma opção.</p>
           <div class="chips" data-required data-error-key="err.goal">
-            <label class="chip"><input type="checkbox" name="objetivo[]" value="Trabalho e carreira" /><span data-i18n="goal.1">💼 Trabalho e carreira</span></label>
-            <label class="chip"><input type="checkbox" name="objetivo[]" value="Viagens" /><span data-i18n="goal.2">✈️ Viagens</span></label>
-            <label class="chip"><input type="checkbox" name="objetivo[]" value="Estudos ou intercâmbio" /><span data-i18n="goal.3">🎓 Estudos ou intercâmbio</span></label>
-            <label class="chip"><input type="checkbox" name="objetivo[]" value="Morar fora" /><span data-i18n="goal.4">🌎 Morar fora</span></label>
-            <label class="chip"><input type="checkbox" name="objetivo[]" value="Conversar no dia a dia" /><span data-i18n="goal.5">💬 Conversar no dia a dia</span></label>
-            <label class="chip"><input type="checkbox" name="objetivo[]" value="Filmes, séries e cultura" /><span data-i18n="goal.6">🎬 Filmes, séries e cultura</span></label>
+            <label class="chip"><input type="checkbox" name="objetivo[]" value="Trabalho e carreira" /><span>💼 Trabalho e carreira</span></label>
+            <label class="chip"><input type="checkbox" name="objetivo[]" value="Viagens" /><span>✈️ Viagens</span></label>
+            <label class="chip"><input type="checkbox" name="objetivo[]" value="Estudos ou intercâmbio" /><span>🎓 Estudos ou intercâmbio</span></label>
+            <label class="chip"><input type="checkbox" name="objetivo[]" value="Morar fora" /><span>🌎 Morar fora</span></label>
+            <label class="chip"><input type="checkbox" name="objetivo[]" value="Conversar no dia a dia" /><span>💬 Conversar no dia a dia</span></label>
+            <label class="chip"><input type="checkbox" name="objetivo[]" value="Filmes, séries e cultura" /><span>🎬 Filmes, séries e cultura</span></label>
           </div>
 
-          <p class="sub-legend" data-i18n="s2.level">Como você descreveria seu nível hoje?</p>
+          <p class="sub-legend">Como você descreveria seu nível hoje?</p>
           <div class="options levels" data-required data-error-key="err.level">
-            <label class="opt"><input type="radio" name="nivel" value="Nunca estudei" /><span class="opt-body"><strong data-i18n="lvl.1">Nunca estudei</strong><small data-i18n="lvl.1d">Começando do zero</small></span></label>
-            <label class="opt"><input type="radio" name="nivel" value="Básico" /><span class="opt-body"><strong data-i18n="lvl.2">Básico</strong><small data-i18n="lvl.2d">Sei algumas palavras e frases</small></span></label>
-            <label class="opt"><input type="radio" name="nivel" value="Intermediário" /><span class="opt-body"><strong data-i18n="lvl.3">Intermediário</strong><small data-i18n="lvl.3d">Entendo bastante, mas travo pra falar</small></span></label>
-            <label class="opt"><input type="radio" name="nivel" value="Avançado" /><span class="opt-body"><strong data-i18n="lvl.4">Avançado</strong><small data-i18n="lvl.4d">Me viro bem, quero refinar</small></span></label>
+            <label class="opt"><input type="radio" name="nivel" value="Nunca estudei" /><span class="opt-body"><strong>Nunca estudei</strong><small>Começando do zero</small></span></label>
+            <label class="opt"><input type="radio" name="nivel" value="Básico" /><span class="opt-body"><strong>Básico</strong><small>Sei algumas palavras e frases</small></span></label>
+            <label class="opt"><input type="radio" name="nivel" value="Intermediário" /><span class="opt-body"><strong>Intermediário</strong><small>Entendo bastante, mas travo pra falar</small></span></label>
+            <label class="opt"><input type="radio" name="nivel" value="Avançado" /><span class="opt-body"><strong>Avançado</strong><small>Me viro bem, quero refinar</small></span></label>
           </div>
         </fieldset>
 
         <!-- PASSO 3: dificuldades e disponibilidade -->
         <fieldset class="step" data-step="2">
-          <legend data-i18n="s3.title">O que mais te atrapalha hoje?</legend>
-          <p class="hint" data-i18n="s3.hint">Opcional — mas ajuda muito no diagnóstico.</p>
+          <legend>O que mais te atrapalha hoje?</legend>
+          <p class="hint">Opcional — mas ajuda muito no diagnóstico.</p>
           <div class="chips">
-            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Travo na hora de falar" /><span data-i18n="pain.1">Travo na hora de falar</span></label>
-            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Não entendo quando escuto" /><span data-i18n="pain.2">Não entendo quando escuto</span></label>
-            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Esqueço rápido" /><span data-i18n="pain.3">Esqueço rápido</span></label>
-            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Tenho vergonha de falar" /><span data-i18n="pain.4">Tenho vergonha de falar</span></label>
-            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Não sei por onde começar" /><span data-i18n="pain.5">Não sei por onde começar</span></label>
-            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Falta de constância" /><span data-i18n="pain.6">Falta de constância</span></label>
+            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Travo na hora de falar" /><span>Travo na hora de falar</span></label>
+            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Não entendo quando escuto" /><span>Não entendo quando escuto</span></label>
+            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Esqueço rápido" /><span>Esqueço rápido</span></label>
+            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Tenho vergonha de falar" /><span>Tenho vergonha de falar</span></label>
+            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Não sei por onde começar" /><span>Não sei por onde começar</span></label>
+            <label class="chip"><input type="checkbox" name="dificuldades[]" value="Falta de constância" /><span>Falta de constância</span></label>
           </div>
 
-          <p class="sub-legend" data-i18n="s3.frequency">Quantas vezes por semana você gostaria de ter aulas?</p>
+          <p class="sub-legend">Quantas vezes por semana você gostaria de ter aulas?</p>
           <div class="options frequency" data-required data-error-key="err.frequency">
             <label class="opt">
               <input type="radio" name="frequencia_aulas" value="1 vez por semana" />
-              <span class="opt-body"><strong data-i18n="freq.1">1 vez</strong><small data-i18n="freq.1d">por semana</small></span>
+              <span class="opt-body"><strong>1 vez</strong><small>por semana</small></span>
             </label>
             <label class="opt">
               <input type="radio" name="frequencia_aulas" value="2 vezes por semana" />
-              <span class="opt-body"><strong data-i18n="freq.2">2 vezes</strong><small data-i18n="freq.2d">por semana</small></span>
+              <span class="opt-body"><strong>2 vezes</strong><small>por semana</small></span>
             </label>
             <label class="opt">
               <input type="radio" name="frequencia_aulas" value="Mais de 3 vezes por semana — foco total" />
-              <span class="opt-body"><strong data-i18n="freq.3">Mais de 3 vezes</strong><small data-i18n="freq.3d">por semana — foco total</small></span>
+              <span class="opt-body"><strong>Mais de 3 vezes</strong><small>por semana — foco total</small></span>
             </label>
           </div>
 
-          <p class="sub-legend" data-i18n="s3.when">Qual o melhor período para o diagnóstico?</p>
+          <p class="sub-legend">Qual o melhor período para o diagnóstico?</p>
           <div class="chips" data-required data-error-key="err.period">
-            <label class="chip"><input type="checkbox" name="periodo[]" value="Manhã" /><span data-i18n="per.1">☀️ Manhã</span></label>
-            <label class="chip"><input type="checkbox" name="periodo[]" value="Tarde" /><span data-i18n="per.2">🌤️ Tarde</span></label>
-            <label class="chip"><input type="checkbox" name="periodo[]" value="Noite" /><span data-i18n="per.3">🌙 Noite</span></label>
+            <label class="chip"><input type="checkbox" name="periodo[]" value="Manhã" /><span>☀️ Manhã</span></label>
+            <label class="chip"><input type="checkbox" name="periodo[]" value="Tarde" /><span>🌤️ Tarde</span></label>
+            <label class="chip"><input type="checkbox" name="periodo[]" value="Noite" /><span>🌙 Noite</span></label>
           </div>
 
-          <p class="sub-legend" data-i18n="s3.days">E os melhores dias? <small>(opcional)</small></p>
+          <p class="sub-legend">E os melhores dias? <small>(opcional)</small></p>
           <div class="chips days">
-            <label class="chip"><input type="checkbox" name="dias[]" value="Segunda" /><span data-i18n="day.1">Seg</span></label>
-            <label class="chip"><input type="checkbox" name="dias[]" value="Terça" /><span data-i18n="day.2">Ter</span></label>
-            <label class="chip"><input type="checkbox" name="dias[]" value="Quarta" /><span data-i18n="day.3">Qua</span></label>
-            <label class="chip"><input type="checkbox" name="dias[]" value="Quinta" /><span data-i18n="day.4">Qui</span></label>
-            <label class="chip"><input type="checkbox" name="dias[]" value="Sexta" /><span data-i18n="day.5">Sex</span></label>
-            <label class="chip"><input type="checkbox" name="dias[]" value="Sábado" /><span data-i18n="day.6">Sáb</span></label>
+            <label class="chip"><input type="checkbox" name="dias[]" value="Segunda" /><span>Seg</span></label>
+            <label class="chip"><input type="checkbox" name="dias[]" value="Terça" /><span>Ter</span></label>
+            <label class="chip"><input type="checkbox" name="dias[]" value="Quarta" /><span>Qua</span></label>
+            <label class="chip"><input type="checkbox" name="dias[]" value="Quinta" /><span>Qui</span></label>
+            <label class="chip"><input type="checkbox" name="dias[]" value="Sexta" /><span>Sex</span></label>
+            <label class="chip"><input type="checkbox" name="dias[]" value="Sábado" /><span>Sáb</span></label>
           </div>
         </fieldset>
 
         <!-- PASSO 4: contato -->
         <fieldset class="step" data-step="3">
-          <legend data-i18n="s4.title">Por onde eu te chamo?</legend>
-          <p class="hint" data-i18n="s4.hint">Vou te mandar uma mensagem no WhatsApp para combinar o horário.</p>
+          <legend>Por onde eu te chamo?</legend>
+          <p class="hint">Vou te mandar uma mensagem no WhatsApp para combinar o horário.</p>
 
           <label class="field">
-            <span data-i18n="f.name">Seu nome</span>
+            <span>Seu nome</span>
             <input type="text" name="nome" id="nome" autocomplete="name" required />
           </label>
           <label class="field">
-            <span data-i18n="f.wa">WhatsApp com DDD</span>
+            <span>WhatsApp com DDD</span>
             <input type="tel" name="whatsapp" id="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999" required />
           </label>
-          <label class="field">
-            <span><span data-i18n="f.email">E-mail</span> <small class="optional" data-i18n="f.optional">(opcional)</small></span>
-            <input type="email" name="email" id="email" autocomplete="email" />
-          </label>
 
-          <p class="privacy" data-i18n="s4.privacy">🔒 Seus dados são usados só para o contato do diagnóstico. Nada de spam.</p>
+          <p class="privacy">🔒 Seus dados são usados só para o contato do diagnóstico. Nada de spam.</p>
         </fieldset>
 
         <p class="error" id="error" role="alert"></p>
 
         <div class="actions">
-          <button type="button" class="btn btn-ghost" id="btn-prev" hidden data-i18n="btn.prev">Voltar</button>
-          <button type="button" class="btn btn-primary" id="btn-next" data-i18n="btn.next">Continuar</button>
-          <button type="submit" class="btn btn-primary" id="btn-submit" hidden data-i18n="btn.submit">Quero meu diagnóstico gratuito</button>
+          <button type="button" class="btn btn-ghost" id="btn-prev" hidden>Voltar</button>
+          <button type="button" class="btn btn-primary" id="btn-next">Continuar</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit" hidden>Quero meu diagnóstico gratuito</button>
         </div>
       </form>
     </section>
   </main>
 
-  <script src="i18n.js?v=2"></script>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
