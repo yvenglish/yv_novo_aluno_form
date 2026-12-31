@@ -31,6 +31,7 @@ function buildLead(fd) {
   return {
     nome: s(fd.get('nome'), 80),
     whatsapp,
+    email: '', // As regras de criação do Hub exigem a chave, mesmo sem coleta de e-mail.
     whatsappDigits: whatsapp.replace(/\D/g, '').slice(0, 16),
     idioma: s(fd.get('idioma'), 40),
     nivel: s(fd.get('nivel'), 40),
